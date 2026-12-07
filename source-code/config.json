@@ -1,0 +1,76 @@
+{
+  "columns": {
+    "product": {
+      "name":       ["parent_product_name", "product name", "product_name", "name", "item name"],
+      "child_name": ["child_product_name", "variant", "variant name"],
+      "sale_price": ["price", "sale price", "sale_price", "selling price", "selling_price"],
+      "mrp":        ["mrp_price", "mrp", "max retail price"],
+      "stock":      ["stock", "stock quantity", "stock_quantity", "stock qty", "inventory"],
+      "pack_qty":   ["quantity", "pack size", "pack_qty"],
+      "unit":       ["unit", "uom"],
+      "category":   ["sub-category", "sub category", "subcategory"],
+      "id":         ["product_id", "id"],
+      "item_code":  ["item_code", "item code", "sku"]
+    },
+    "farmer": {
+      "name":       ["product name", "product", "item", "item name", "name"],
+      "category":   ["product category", "category"],
+      "ordered":    ["ordered quantity", "ordered qty", "ordered qnty", "order qty", "ordered"],
+      "delivered":  ["delivered qnty", "delivered quantity", "delivered qty", "delivered"],
+      "unit":       ["unit", "uom"],
+      "pack_size":  ["pack size", "pack_size", "pack"],
+      "pack_count": ["count of pack", "pack count", "no of packs", "number of packs"],
+      "sale_price": ["sale price", "sale_price", "selling price", "price", "farmer price"],
+      "mrp":        ["mrp", "mrp price", "mrp_price"]
+    }
+  },
+
+  "matching": {
+    "auto_threshold": 0.90,
+    "review_threshold": 0.60,
+    "ambiguity_margin": 0.10,
+    "token_similarity": 0.84,
+    "secondary_variant_penalty": 0.97,
+    "category_bonus": 0.02,
+    "noise_words": ["natural", "organic", "fresh", "local", "farm", "approx", "approximately", "for", "of", "the", "and", "with"],
+    "noise_phrases": ["day after delivery", "next day delivery"],
+    "synonyms": {
+      "palak": ["spinach", "पालक"],
+      "bottle gourd": ["lauki", "doodhi", "ghiya", "लौकी"],
+      "ridge gourd": ["jhingi", "turai", "torai"],
+      "bay leaf": ["tej patta", "tejpatta"],
+      "capsicum": ["shimla mirch", "bell pepper"],
+      "mint": ["pudina"],
+      "coriander": ["dhaniya"],
+      "beetroot": ["chukandar"],
+      "papaya": ["papita"],
+      "sapota": ["chikoo", "chiku"],
+      "okra": ["bhindi", "lady finger", "ladyfinger"],
+      "brinjal": ["baingan", "eggplant", "aubergine"],
+      "cauliflower": ["gobi", "phool gobi"],
+      "drumstick": ["moringa", "sahjan"],
+      "elephant foot yam": ["suran", "jimikand"]
+    },
+    "sibling_resolution": "suggest"
+  },
+
+  "rules": {
+    "stock_mode": "packs",
+    "price_decimals": 2,
+    "unit_mismatch_policy": "warn",
+    "duplicate_lines_policy": "review",
+    "hold_price_if_mrp_below_sale": true,
+    "treat_blank_catalogue_stock_as_zero": true,
+    "highlight_changed_cells": false,
+    "flag_categories": ["Not Used"]
+  },
+
+  "files": {
+    "product_sheet": null,
+    "farmer_sheets": "all",
+    "header_scan_rows": 20,
+    "aliases_file": "aliases.csv",
+    "ledger_file": "runs/ledger.json",
+    "key_priority": ["item_code", "id"]
+  }
+}
